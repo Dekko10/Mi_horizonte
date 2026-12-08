@@ -1,5 +1,5 @@
 (() => {
-  const STORAGE_KEY = 'horizonte_vital_data_v2';
+  const STORAGE_KEY = 'horizonte_vital_data_v1';
 
   const CATEGORIES = {
     lugares: {
