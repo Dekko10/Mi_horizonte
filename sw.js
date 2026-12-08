@@ -1,4 +1,4 @@
-const CACHE_NAME = 'horizonte-vital-v1';
+const CACHE_NAME = 'horizonte-vital-v2';
 const APP_ASSETS = [
   './',
   './index.html',
