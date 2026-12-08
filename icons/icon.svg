@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="116" fill="#e8ede6"/>
+  <circle cx="256" cy="256" r="168" fill="#fffefa" stroke="#647765" stroke-width="14"/>
+  <circle cx="256" cy="256" r="134" fill="none" stroke="#dce4d9" stroke-width="4" stroke-dasharray="8 8"/>
+  <!-- Compass / North Star -->
+  <polygon points="256,112 284,228 400,256 284,284 256,400 228,284 112,256 228,228" fill="#647765"/>
+  <polygon points="256,112 284,228 256,256" fill="#526653"/>
+  <polygon points="256,400 228,284 256,256" fill="#526653"/>
+  <circle cx="256" cy="256" r="22" fill="#fffefa" stroke="#526653" stroke-width="8"/>
+</svg>
