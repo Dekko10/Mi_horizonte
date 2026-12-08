@@ -1,5 +1,5 @@
 (() => {
-  const STORAGE_KEY = 'horizonte_vital_data_v1';
+  const STORAGE_KEY = 'horizonte_vital_data_v2';
 
   const CATEGORIES = {
     lugares: {
@@ -859,10 +859,8 @@ Aquí está mi lista:
     document.getElementById('field-epoca').value = item.mejor_epoca || '';
     document.getElementById('field-presupuesto').value = item.presupuesto_estimado || '';
     document.getElementById('field-descripcion').value = item.descripcion || '';
-    document.getElementById('field-preparacion').value = (item.preparacion || []).join('
-');
-    document.getElementById('field-recomendaciones').value = (item.recomendaciones || []).join('
-');
+    document.getElementById('field-preparacion').value = (item.preparacion || []).join('\n');
+    document.getElementById('field-recomendaciones').value = (item.recomendaciones || []).join('\n');
 
     state.editingChecklist = (item.checklist || []).map((c) => ({ ...c }));
     renderModalChecklist();
@@ -943,14 +941,12 @@ Aquí está mi lista:
     const descripcion = document.getElementById('field-descripcion').value.trim();
     const preparacion = document
       .getElementById('field-preparacion')
-      .value.split('
-')
+      .value.split('\n')
       .map((s) => s.trim())
       .filter(Boolean);
     const recomendaciones = document
       .getElementById('field-recomendaciones')
-      .value.split('
-')
+      .value.split('\n')
       .map((s) => s.trim())
       .filter(Boolean);
 
@@ -1002,6 +998,15 @@ Aquí está mi lista:
     saveItems();
     closeDetailModal();
     renderAll();
+  }
+
+  function addChecklistStepFromInput() {
+    const input = document.getElementById('new-step-input');
+    const val = input.value.trim();
+    if (!val) return;
+    state.editingChecklist.push({ texto: val, hecho: false });
+    input.value = '';
+    renderModalChecklist();
   }
 
   // Eventos de interfaz
@@ -1089,13 +1094,12 @@ Aquí está mi lista:
       if (e.target.id === 'detail-modal') closeDetailModal();
     });
 
-    document.getElementById('btn-add-step').addEventListener('click', () => {
-      const input = document.getElementById('new-step-input');
-      const val = input.value.trim();
-      if (!val) return;
-      state.editingChecklist.push({ texto: val, hecho: false });
-      input.value = '';
-      renderModalChecklist();
+    document.getElementById('btn-add-step').addEventListener('click', addChecklistStepFromInput);
+    document.getElementById('new-step-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        addChecklistStepFromInput();
+      }
     });
 
     document.getElementById('field-completado').addEventListener('change', (e) => {
